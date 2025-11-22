@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenThumb Lawn Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              brand: {
+                50: '#f0fdf4',
+                100: '#dcfce7',
+                200: '#bbf7d0',
+                300: '#86efac',
+                400: '#4ade80',
+                500: '#22c55e',
+                600: '#16a34a',
+                700: '#15803d',
+                800: '#166534',
+                900: '#14532d',
+                950: '#052e16',
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+  </head>
+  <body class="font-sans text-gray-900 bg-white">
+    
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo -->
+          <div class="flex items-center space-x-2">
+            <div class="bg-brand-600 p-2 rounded-lg">
+                <i data-lucide="sprout" class="h-6 w-6 text-white"></i>
+            </div>
+            <span class="text-2xl font-serif font-bold text-gray-900 tracking-tight">GreenThumb</span>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Home</a>
+            <a href="#about" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">About</a>
+            <a href="#services" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Services</a>
+            <a href="#projects" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Projects</a>
+            <a href="#contact" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Contact</a>
+          </div>
+
+          <!-- Icons -->
+          <div class="hidden md:flex items-center space-x-6">
+            <button class="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-600">
+                <i data-lucide="search" class="h-5 w-5"></i>
+            </button>
+            <button class="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-600">
+                <i data-lucide="user" class="h-5 w-5"></i>
+            </button>
+            <button class="p-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full transition-colors shadow-md">
+                <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              class="p-2 rounded-md text-gray-600 hover:text-brand-600 focus:outline-none"
+            >
+              <i data-lucide="menu" class="h-6 w-6" id="menu-icon"></i>
+              <i data-lucide="x" class="h-6 w-6 hidden" id="close-icon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 animate-fadeIn">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50">Home</a>
+          <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50">About</a>
+          <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50">Services</a>
+          <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+        <!-- Hero -->
+        <div class="relative h-screen w-full overflow-hidden bg-gray-900">
+            <!-- Background Image -->
+            <img 
+                src="mowing.png" 
+                alt="Beautiful Green Lawn" 
+                class="absolute inset-0 w-full h-full object-cover opacity-60"
+            />
+            
+            <div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+                <div class="space-y-6 animate-fade-in-up">
+                    <span class="text-brand-300 font-medium tracking-widest uppercase text-sm">Professional Lawn Care</span>
+                    <h1 class="text-5xl md:text-7xl font-serif font-bold text-white leading-tight">
+                        Cultivating Nature's <br /> 
+                        <span class="italic font-light">Perfect Harmony</span>
+                    </h1>
+                    <p class="text-xl text-gray-200 max-w-2xl mx-auto font-light">
+                        We specialize in transforming outdoor spaces into lush, vibrant sanctuaries. 
+                        Experience the joy of a perfectly manicured lawn without lifting a finger.
+                    </p>
+                    <div class="pt-8">
+                        <button class="bg-brand-600 hover:bg-brand-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:scale-105 shadow-lg hover:shadow-brand-500/30 border border-transparent">
+                            Get Your Free Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Grid -->
+        <section id="services" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">Premium Lawn Services</h2>
+                    <p class="text-gray-500 max-w-xl mx-auto">
+                        Professional care tailored to the specific needs of your soil and climate.
+                        Sustainable practices for a greener tomorrow.
+                    </p>
+                </div>
+        
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                    <!-- Service 1 -->
+                    <div class="group relative bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-white/90 backdrop-blur-sm text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                Best Seller
+                            </span>
+                        </div>
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="precision-mowing.png" alt="Precision Mowing" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900">Precision Mowing</h3>
+                                <span class="text-brand-600 font-medium">From $40</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-6 line-clamp-2">Weekly maintenance for a carpet-like finish.</p>
+                            <div class="flex items-center justify-between">
+                                <button class="text-gray-900 font-medium text-sm border-b border-gray-900 hover:text-brand-600 hover:border-brand-600 transition-colors pb-0.5 flex items-center gap-1">
+                                    Learn More <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                                </button>
+                                <button class="p-2 bg-white rounded-full shadow-sm border border-gray-100 text-gray-600 hover:bg-brand-600 hover:text-white transition-all">
+                                    <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="group relative bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-white/90 backdrop-blur-sm text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                Top Rated
+                            </span>
+                        </div>
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="organic-fertilization.png" alt="Organic Fertilization" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900">Organic Fertilization</h3>
+                                <span class="text-brand-600 font-medium">From $65</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-6 line-clamp-2">Eco-friendly nutrients for deep green color.</p>
+                            <div class="flex items-center justify-between">
+                                <button class="text-gray-900 font-medium text-sm border-b border-gray-900 hover:text-brand-600 hover:border-brand-600 transition-colors pb-0.5 flex items-center gap-1">
+                                    Learn More <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                                </button>
+                                <button class="p-2 bg-white rounded-full shadow-sm border border-gray-100 text-gray-600 hover:bg-brand-600 hover:text-white transition-all">
+                                    <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="group relative bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-white/90 backdrop-blur-sm text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                Best Value
+                            </span>
+                        </div>
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="weed-control.png" alt="Weed Control" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900">Weed Control</h3>
+                                <span class="text-brand-600 font-medium">From $50</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-6 line-clamp-2">Targeted treatment for invasive species.</p>
+                            <div class="flex items-center justify-between">
+                                <button class="text-gray-900 font-medium text-sm border-b border-gray-900 hover:text-brand-600 hover:border-brand-600 transition-colors pb-0.5 flex items-center gap-1">
+                                    Learn More <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                                </button>
+                                <button class="p-2 bg-white rounded-full shadow-sm border border-gray-100 text-gray-600 hover:bg-brand-600 hover:text-white transition-all">
+                                    <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="group relative bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-white/90 backdrop-blur-sm text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                Seasonal
+                            </span>
+                        </div>
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="core-aeration.png" alt="Core Aeration" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900">Core Aeration</h3>
+                                <span class="text-brand-600 font-medium">From $120</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-6 line-clamp-2">Breathe life into compacted soil.</p>
+                            <div class="flex items-center justify-between">
+                                <button class="text-gray-900 font-medium text-sm border-b border-gray-900 hover:text-brand-600 hover:border-brand-600 transition-colors pb-0.5 flex items-center gap-1">
+                                    Learn More <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                                </button>
+                                <button class="p-2 bg-white rounded-full shadow-sm border border-gray-100 text-gray-600 hover:bg-brand-600 hover:text-white transition-all">
+                                    <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="group relative bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-white/90 backdrop-blur-sm text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                Popular
+                            </span>
+                        </div>
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="pest-defense.png" alt="Pest Defense" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900">Pest Defense</h3>
+                                <span class="text-brand-600 font-medium">From $75</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-6 line-clamp-2">Mosquito and tick protection for your family.</p>
+                            <div class="flex items-center justify-between">
+                                <button class="text-gray-900 font-medium text-sm border-b border-gray-900 hover:text-brand-600 hover:border-brand-600 transition-colors pb-0.5 flex items-center gap-1">
+                                    Learn More <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                                </button>
+                                <button class="p-2 bg-white rounded-full shadow-sm border border-gray-100 text-gray-600 hover:bg-brand-600 hover:text-white transition-all">
+                                    <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="group relative bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl">
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="bg-white/90 backdrop-blur-sm text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                Premium
+                            </span>
+                        </div>
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="landscaping-design.png" alt="Landscaping Design" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900">Landscaping Design</h3>
+                                <span class="text-brand-600 font-medium">Custom</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-6 line-clamp-2">Complete makeovers and planting.</p>
+                            <div class="flex items-center justify-between">
+                                <button class="text-gray-900 font-medium text-sm border-b border-gray-900 hover:text-brand-600 hover:border-brand-600 transition-colors pb-0.5 flex items-center gap-1">
+                                    Learn More <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                                </button>
+                                <button class="p-2 bg-white rounded-full shadow-sm border border-gray-100 text-gray-600 hover:bg-brand-600 hover:text-white transition-all">
+                                    <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="text-center mt-16">
+                    <button class="border border-gray-300 text-gray-700 hover:border-brand-600 hover:text-brand-600 font-medium px-8 py-3 rounded-full transition-all">
+                        View Full Service Catalog
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Gallery -->
+        <section id="projects" class="py-24 bg-stone-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                    <div class="mb-6 md:mb-0">
+                        <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-2">Our Recent Masterpieces</h2>
+                        <p class="text-gray-500">Discover top-tier landscaping tailored to local style and needs.</p>
+                    </div>
+                    <button class="text-brand-600 font-medium hover:underline flex items-center gap-1">
+                        See More Projects <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                    </button>
+                </div>
+        
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[300px]">
+                    <!-- Large Item 1 -->
+                    <div class="md:col-span-2 md:row-span-2 relative group rounded-2xl overflow-hidden cursor-pointer">
+                        <img 
+                            src="project1.png" 
+                            alt="Estate Maintenance" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-white text-2xl font-serif font-semibold mb-1">Estate Maintenance</h3>
+                            <button class="bg-white/20 backdrop-blur-md text-white text-xs px-4 py-2 rounded-full hover:bg-white hover:text-black transition-all">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+        
+                    <!-- Tall Item 2 -->
+                    <div class="md:col-span-1 md:row-span-2 relative group rounded-2xl overflow-hidden cursor-pointer">
+                        <img 
+                            src="project2.png" 
+                            alt="Modern Backyard" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-white text-xl font-serif font-semibold mb-1">Modern Patios</h3>
+                            <button class="bg-white/20 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full hover:bg-white hover:text-black transition-all">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+        
+                    <!-- Small Item 3 -->
+                    <div class="relative group rounded-2xl overflow-hidden cursor-pointer">
+                        <img 
+                            src="project3.png" 
+                            alt="Front Yard" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-white text-lg font-semibold">Front Yard</h3>
+                        </div>
+                    </div>
+        
+                    <!-- Small Item 4 -->
+                     <div class="relative group rounded-2xl overflow-hidden cursor-pointer">
+                        <img 
+                            src="project4.png" 
+                            alt="Garden Care" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h3 class="text-white text-lg font-semibold">Garden Care</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="py-16 bg-white border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                     <h3 class="text-2xl font-serif font-bold text-gray-900">The GreenThumb Promise</h3>
+                     <p class="text-gray-500 text-sm mt-2">High-quality, sustainable, and reliable service designed to elevate your outdoor space.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Benefit 1 -->
+                    <div class="bg-gray-50 p-8 rounded-xl text-center hover:shadow-lg transition-shadow">
+                        <div class="bg-white w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-brand-600">
+                            <i data-lucide="leaf" class="h-7 w-7"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Eco-Friendly Products</h4>
+                        <p class="text-gray-500 text-sm">Safe for pets and kids, 100% organic options available.</p>
+                    </div>
+        
+                    <!-- Benefit 2 -->
+                    <div class="bg-gray-50 p-8 rounded-xl text-center hover:shadow-lg transition-shadow">
+                        <div class="bg-white w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-brand-600">
+                            <i data-lucide="truck" class="h-7 w-7"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Reliable Scheduling</h4>
+                        <p class="text-gray-500 text-sm">We show up when we say we will. Real-time tracking.</p>
+                    </div>
+        
+                    <!-- Benefit 3 -->
+                    <div class="bg-gray-50 p-8 rounded-xl text-center hover:shadow-lg transition-shadow">
+                        <div class="bg-white w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-brand-600">
+                            <i data-lucide="refresh-cw" class="h-7 w-7"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Satisfaction Guarantee</h4>
+                        <p class="text-gray-500 text-sm">Not happy? We'll come back and fix it for free.</p>
+                    </div>
+        
+                    <!-- Benefit 4 -->
+                    <div class="bg-gray-50 p-8 rounded-xl text-center hover:shadow-lg transition-shadow">
+                        <div class="bg-white w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-brand-600">
+                            <i data-lucide="shield-check" class="h-7 w-7"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Licensed & Insured</h4>
+                        <p class="text-gray-500 text-sm">Professional teams fully vetted and insured for peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">Word From Our Happy Clients</h2>
+                    <p class="text-gray-500">Hear from our neighbors as they share how GreenThumb transformed their homes.</p>
+                </div>
+        
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Review 1 -->
+                    <div class="flex flex-col h-full border border-gray-100 rounded-2xl p-6 bg-white hover:shadow-xl hover:border-brand-100 transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-3">
+                                <img src="profile1.png" alt="Esther Howard" class="w-12 h-12 rounded-full object-cover" />
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900">Esther Howard</h4>
+                                    <span class="text-xs text-gray-500">Homeowner</span>
+                                </div>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                            </div>
+                        </div>
+                        <div class="relative w-48 h-32 mb-6 mx-auto transform group-hover:scale-105 transition-transform">
+                            <img src="testimonial1.png" alt="Lawn Result" class="w-full h-full object-cover rounded-lg shadow-md" />
+                            <div class="absolute -bottom-3 -right-3 bg-white p-2 rounded-full shadow-lg">
+                               <i data-lucide="quote" class="h-4 w-4 text-brand-600"></i>
+                            </div>
+                        </div>
+                        <div class="mt-auto text-center">
+                            <h5 class="font-semibold text-gray-900 mb-2">"Stylish and durable turf"</h5>
+                            <p class="text-gray-500 text-sm leading-relaxed italic">"My lawn was a mess of weeds. GreenThumb transformed it in just 3 weeks. Absolutely love my new soft grass!"</p>
+                        </div>
+                    </div>
+
+                     <!-- Review 2 -->
+                     <div class="flex flex-col h-full border border-gray-100 rounded-2xl p-6 bg-white hover:shadow-xl hover:border-brand-100 transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-3">
+                                <img src="profile2.png" alt="Jenny Wilson" class="w-12 h-12 rounded-full object-cover" />
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900">Jenny Wilson</h4>
+                                    <span class="text-xs text-gray-500">Estate Manager</span>
+                                </div>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                            </div>
+                        </div>
+                        <div class="relative w-48 h-32 mb-6 mx-auto transform group-hover:scale-105 transition-transform">
+                            <img src="testimonial2.png" alt="Lawn Result" class="w-full h-full object-cover rounded-lg shadow-md" />
+                            <div class="absolute -bottom-3 -right-3 bg-white p-2 rounded-full shadow-lg">
+                               <i data-lucide="quote" class="h-4 w-4 text-brand-600"></i>
+                            </div>
+                        </div>
+                        <div class="mt-auto text-center">
+                            <h5 class="font-semibold text-gray-900 mb-2">"Stylish and durable turf"</h5>
+                            <p class="text-gray-500 text-sm leading-relaxed italic">"The quality is outstanding, and the team fits perfectly into our busy schedule. Great service and fast delivery."</p>
+                        </div>
+                    </div>
+
+                     <!-- Review 3 -->
+                     <div class="flex flex-col h-full border border-gray-100 rounded-2xl p-6 bg-white hover:shadow-xl hover:border-brand-100 transition-all duration-300 group">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-3">
+                                <img src="profile3.png" alt="Ronald Richards" class="w-12 h-12 rounded-full object-cover" />
+                                <div>
+                                    <h4 class="text-sm font-bold text-gray-900">Ronald Richards</h4>
+                                    <span class="text-xs text-gray-500">HOA President</span>
+                                </div>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-gray-200"></i>
+                            </div>
+                        </div>
+                        <div class="relative w-48 h-32 mb-6 mx-auto transform group-hover:scale-105 transition-transform">
+                            <img src="testimonial3.png" alt="Lawn Result" class="w-full h-full object-cover rounded-lg shadow-md" />
+                            <div class="absolute -bottom-3 -right-3 bg-white p-2 rounded-full shadow-lg">
+                               <i data-lucide="quote" class="h-4 w-4 text-brand-600"></i>
+                            </div>
+                        </div>
+                        <div class="mt-auto text-center">
+                            <h5 class="font-semibold text-gray-900 mb-2">"Stylish and durable turf"</h5>
+                            <p class="text-gray-500 text-sm leading-relaxed italic">"Exceptional craftsmanship on the hardscaping. The team was professional and cleaned up every day."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-24 bg-gray-50">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-gray-900 mb-2">You've Got Questions & We've Got Answers!</h2>
+                    <p class="text-gray-500 mb-6">Still have a question in mind?</p>
+                    <button class="bg-gray-900 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-brand-600 transition-colors">
+                        Contact Us
+                    </button>
+                </div>
+        
+                <div class="space-y-4" id="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="bg-white rounded-lg border border-gray-200 overflow-hidden faq-item">
+                        <button class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="font-medium text-brand-600 faq-question">What is the estimated delivery time for a landscaping project?</span>
+                            <i data-lucide="chevron-up" class="h-5 w-5 text-brand-600 faq-icon"></i>
+                        </button>
+                        <div class="px-6 pb-6 pt-0 faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed animate-fadeIn">
+                                Small projects take 2-3 days, while complete overhauls can take 1-2 weeks. Routine maintenance is done weekly or bi-weekly.
+                            </p>
+                        </div>
+                    </div>
+
+                     <!-- FAQ 2 -->
+                     <div class="bg-white rounded-lg border border-gray-200 overflow-hidden faq-item">
+                        <button class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="font-medium text-gray-900 faq-question">Do you offer customization options for lawn care packages?</span>
+                            <i data-lucide="chevron-down" class="h-5 w-5 text-gray-400 faq-icon"></i>
+                        </button>
+                        <div class="px-6 pb-6 pt-0 hidden faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed animate-fadeIn">
+                                Absolutely! We tailor every package to your lawn's specific soil type, sun exposure, and your personal preferences.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                     <div class="bg-white rounded-lg border border-gray-200 overflow-hidden faq-item">
+                        <button class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="font-medium text-gray-900 faq-question">What is your return and exchange policy for products?</span>
+                            <i data-lucide="chevron-down" class="h-5 w-5 text-gray-400 faq-icon"></i>
+                        </button>
+                        <div class="px-6 pb-6 pt-0 hidden faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed animate-fadeIn">
+                                For any hard goods (planters, lights), we offer a 30-day return policy. For services, we offer a satisfaction guarantee—we'll fix it if you're not happy.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                     <div class="bg-white rounded-lg border border-gray-200 overflow-hidden faq-item">
+                        <button class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="font-medium text-gray-900 faq-question">Are your fertilizers safe for pets?</span>
+                            <i data-lucide="chevron-down" class="h-5 w-5 text-gray-400 faq-icon"></i>
+                        </button>
+                        <div class="px-6 pb-6 pt-0 hidden faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed animate-fadeIn">
+                                Yes, we offer a 100% organic, pet-safe program that uses natural ingredients to feed your lawn without risking your furry friends.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-20 pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- CTA Section -->
+        <div class="relative rounded-2xl overflow-hidden mb-20">
+            <img 
+                src="footer-cta.png" 
+                alt="Footer CTA" 
+                class="w-full h-64 object-cover opacity-40"
+            />
+            <div class="absolute inset-0 flex flex-col justify-center items-center text-center p-6 bg-black/40">
+                <h2 class="text-3xl font-serif font-bold mb-4">Build Your Home With A Comfortable <br/> Yard By Using Our Services</h2>
+                <button class="bg-white text-gray-900 hover:bg-brand-500 hover:text-white px-8 py-3 rounded-full font-medium transition-all mt-4">
+                    Shop Now
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-800 pb-12">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2 mb-4">
+                    <i data-lucide="sprout" class="h-6 w-6 text-brand-500"></i>
+                    <span class="text-xl font-serif font-bold">GreenThumb</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    We specialize in buying and selling high-quality, marketable furniture (lawn care), each piece reflecting our unique aesthetic.
+                </p>
+                <div class="pt-4">
+                    <h5 class="text-sm font-bold mb-3">Subscribe to newsletter</h5>
+                    <div class="flex gap-2">
+                        <input 
+                            type="email" 
+                            placeholder="Enter your email" 
+                            class="bg-gray-800 border border-gray-700 rounded-full px-4 py-2 text-sm text-white w-full focus:outline-none focus:border-brand-500"
+                        />
+                        <button class="bg-white text-gray-900 text-xs font-bold px-4 rounded-full hover:bg-brand-500 hover:text-white transition-colors">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-6">Quick Menu</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Home</a></li>
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">About</a></li>
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Product</a></li>
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Collection</a></li>
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Contact us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-6">Legal</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Terms and Condition</a></li>
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Cookies Policy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-6">Resources</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Documentation</a></li>
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Blog</a></li>
+                    <li><a href="#" class="hover:text-brand-500 transition-colors">Papers</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-500 text-xs">© 2024 Copyright by FurniSphere (GreenThumb).</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter" class="h-4 w-4"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="linkedin" class="h-4 w-4"></i></a>
+            </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // FAQ Logic
+        const faqButtons = document.querySelectorAll('.faq-btn');
+
+        faqButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Close all others (Accordion style - optional, but matches React code behavior slightly better if strictly one open)
+                // In the React code, it was: setOpenIndex(openIndex === index ? null : index); -> implying only one open at a time.
+                
+                const currentItem = this.closest('.faq-item');
+                const currentAnswer = currentItem.querySelector('.faq-answer');
+                const currentIcon = currentItem.querySelector('.faq-icon');
+                const currentQuestion = currentItem.querySelector('.faq-question');
+                
+                // Check if currently open
+                const isOpen = !currentAnswer.classList.contains('hidden');
+
+                // Reset all
+                document.querySelectorAll('.faq-item').forEach(item => {
+                   const answer = item.querySelector('.faq-answer');
+                   const icon = item.querySelector('.faq-icon');
+                   const question = item.querySelector('.faq-question');
+                   
+                   answer.classList.add('hidden');
+                   
+                   // Reset icon to chevron-down and color
+                   icon.setAttribute('data-lucide', 'chevron-down');
+                   icon.classList.remove('text-brand-600');
+                   icon.classList.add('text-gray-400');
+
+                   // Reset question color
+                   question.classList.remove('text-brand-600');
+                   question.classList.add('text-gray-900');
+                });
+
+                // If it wasn't open, open it now
+                if (!isOpen) {
+                    currentAnswer.classList.remove('hidden');
+                    
+                    // Set icon to chevron-up and color
+                    currentIcon.setAttribute('data-lucide', 'chevron-up');
+                    currentIcon.classList.remove('text-gray-400');
+                    currentIcon.classList.add('text-brand-600');
+
+                    // Set question color
+                    currentQuestion.classList.remove('text-gray-900');
+                    currentQuestion.classList.add('text-brand-600');
+                }
+                
+                // Re-render icons because we changed data-lucide attribute
+                lucide.createIcons();
+            });
+        });
+    </script>
+  </body>
+</html>
